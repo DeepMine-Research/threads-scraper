@@ -1,0 +1,16 @@
+{
+  "repo": "threads-scraper",
+  "actor": "deepmine/threads-scraper",
+  "homepage": "https://apify.com/deepmine/threads-scraper",
+  "description": "Threads Scraper via Apify, with Python, Node.js, curl, MCP, and n8n examples.",
+  "topics": [
+    "threads-scraper",
+    "threads-api",
+    "threads-posts",
+    "social-listening",
+    "apify-actor",
+    "web-scraping",
+    "mcp-server",
+    "n8n-workflow"
+  ]
+}

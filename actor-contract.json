@@ -1,0 +1,71 @@
+{
+  "actor": "deepmine/threads-scraper",
+  "verifiedOnUtc": "2026-11-30",
+  "defaultBuild": "0.33.5",
+  "inputFields": [
+    "searchQueries",
+    "searchType",
+    "maxItemsPerInput",
+    "includeReplies"
+  ],
+  "outputFields": {
+    "postId": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "username": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "text": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "likeCount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "replyCount": {
+      "type": [
+        "number",
+        "null"
+      ]
+    }
+  },
+  "pricingEffectiveSince": "2026-11-29T03:14:18.000Z",
+  "events": [
+    {
+      "key": "apify-default-dataset-item",
+      "name": "Result",
+      "description": "One Threads post, reply or profile in your dataset. Each item is charged once per run, however many inputs find it.",
+      "usdPerEvent": {
+        "FREE": "0.00079",
+        "BRONZE": "0.00079",
+        "SILVER": "0.00064",
+        "GOLD": "0.00049",
+        "PLATINUM": "0.00049",
+        "DIAMOND": "0.00049"
+      }
+    }
+  ]
+}

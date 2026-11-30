@@ -1,0 +1,8 @@
+{
+  "searchQueries": [
+    "coffee"
+  ],
+  "searchType": "posts",
+  "maxItemsPerInput": 5,
+  "includeReplies": false
+}
