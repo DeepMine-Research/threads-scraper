@@ -1,0 +1,11 @@
+{
+  "usernames": [
+    "mosseri"
+  ],
+  "profileContent": [
+    "profile",
+    "posts"
+  ],
+  "maxItemsPerInput": 20,
+  "includeReplies": false
+}

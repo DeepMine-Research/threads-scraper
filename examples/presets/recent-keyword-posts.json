@@ -1,0 +1,9 @@
+{
+  "searchQueries": [
+    "product launch"
+  ],
+  "searchType": "posts",
+  "sort": "recent",
+  "maxItemsPerInput": 25,
+  "includeReplies": false
+}

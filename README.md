@@ -7,13 +7,69 @@ Search public Threads posts and collect their text, timestamps, and engagement c
 >
 > **Running 100k+ rows a month?** Email [enterprise@preternix.com](mailto:enterprise@preternix.com) for a free 1,000-row side-by-side test and a Business plan cost projection.
 
-Try it with your `APIFY_TOKEN` set. The run stops at $0.05:
+## Copy-paste quickstart
+
+Each snippet runs [Threads Scraper](https://apify.com/deepmine/threads-scraper) by its permanent Actor ID, `MAvpwAYaQhXHXvfZX`, which stays the same even if the Actor is renamed. `maxTotalChargeUsd` stops the run at $0.05, well above what this small test costs at the price above.
+
+Copy your `APIFY_TOKEN` from the [Apify integrations settings](https://console.apify.com/settings/integrations) first.
+
+**Python** (`pip install "apify-client>=3"`)
+
+```python
+import os
+from decimal import Decimal
+
+from apify_client import ApifyClient
+
+client = ApifyClient(os.environ["APIFY_TOKEN"])
+run = client.actor("MAvpwAYaQhXHXvfZX").call(  # Threads Scraper
+    run_input={
+        "searchQueries": ["coffee"],
+        "searchType": "posts",
+        "maxItemsPerInput": 10,
+        "includeReplies": False,
+    },
+    max_total_charge_usd=Decimal("0.05"),
+)
+for item in client.dataset(run.default_dataset_id).iterate_items():
+    print(item)
+```
+
+**Node.js or TypeScript** (`npm install apify-client`, save as `quickstart.mjs` or `quickstart.ts`)
+
+```typescript
+import { ApifyClient } from 'apify-client';
+
+const client = new ApifyClient({ token: process.env.APIFY_TOKEN });
+const run = await client.actor('MAvpwAYaQhXHXvfZX').call( // Threads Scraper
+  {
+    searchQueries: ['coffee'],
+    searchType: 'posts',
+    maxItemsPerInput: 10,
+    includeReplies: false,
+  },
+  { maxTotalChargeUsd: 0.05 },
+);
+const { items } = await client.dataset(run.defaultDatasetId).listItems();
+console.log(items);
+```
+
+**cURL** (waits for the run, then prints the dataset as JSON)
 
 ```bash
-curl -s -X POST "https://api.apify.com/v2/acts/deepmine~threads-scraper/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
-  -H "Authorization: Bearer $APIFY_TOKEN" -H "Content-Type: application/json" \
-  -d '{"searchQueries":["coffee"],"searchType":"posts","maxItemsPerInput":5,"includeReplies":false}'
+curl -sS -X POST "https://api.apify.com/v2/acts/MAvpwAYaQhXHXvfZX/run-sync-get-dataset-items?maxTotalChargeUsd=0.05" \
+  -H "Authorization: Bearer $APIFY_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"searchQueries":["coffee"],"searchType":"posts","maxItemsPerInput":10,"includeReplies":false}'
 ```
+
+Ready inputs in [examples/presets](examples/presets), each checked against the Actor's input schema on December 15, 2026:
+
+- [`quickstart.json`](examples/presets/quickstart.json): the input above, 10 posts for one search, no replies.
+- [`profile-posts.json`](examples/presets/profile-posts.json): one profile and its 20 latest posts.
+- [`recent-keyword-posts.json`](examples/presets/recent-keyword-posts.json): the 25 most recent posts for one phrase.
+
+The same ID is on the Actor's **API** tab in Apify Console. The name `deepmine/threads-scraper` works too (`deepmine~threads-scraper` in REST URLs).
 
 ## Quick start
 
