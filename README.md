@@ -98,7 +98,7 @@ USD per 1,000 events, checked on 2026-11-30 (UTC). Your Apify plan determines th
 
 | Event | FREE | BRONZE | SILVER | GOLD | PLATINUM | DIAMOND | When charged |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| Result | $0.79 | $0.79 | $0.64 | $0.49 | $0.49 | $0.49 | One Threads post, reply or profile in your dataset. Each item is charged once per run, however many inputs find it. |
+| Result | $0.49 | $0.49 | $0.42 | $0.35 | $0.35 | $0.35 | One Threads post, reply or profile in your dataset. Each item is charged once per run, however many inputs find it. |
 
 ## MCP
 
