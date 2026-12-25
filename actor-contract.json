@@ -52,20 +52,21 @@
       ]
     }
   },
-  "pricingEffectiveSince": "2026-11-29T03:14:18.000Z",
+  "pricingEffectiveSince": "2026-12-21T19:48:05.000Z",
   "events": [
     {
       "key": "apify-default-dataset-item",
       "name": "Result",
       "description": "One Threads post, reply or profile in your dataset. Each item is charged once per run, however many inputs find it.",
       "usdPerEvent": {
-        "FREE": "0.00079",
-        "BRONZE": "0.00079",
-        "SILVER": "0.00064",
-        "GOLD": "0.00049",
-        "PLATINUM": "0.00049",
-        "DIAMOND": "0.00049"
+        "FREE": "0.00013",
+        "BRONZE": "0.00013",
+        "SILVER": "0.00012",
+        "GOLD": "0.00011",
+        "PLATINUM": "0.00011",
+        "DIAMOND": "0.00011"
       }
     }
-  ]
+  ],
+  "pricesCheckedOnUtc": "2026-12-25"
 }
